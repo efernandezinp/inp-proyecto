@@ -1,10 +1,10 @@
-import { BookOpen, CreditCard, Grid2X2, Mail, Settings, ShoppingCart, SlidersHorizontal, WalletCards } from "lucide-react";
+import { BookOpen, ContactRound, CreditCard, Grid2X2, Mail, Settings, ShoppingCart, SlidersHorizontal, WalletCards } from "lucide-react";
 import { Link, useLocation } from "wouter";
 
 const groups = [
   { title: "Compras", links: [{ label: "Catálogo", href: "/catalogo", icon: BookOpen }, { label: "Carritos", href: "/carrito", icon: ShoppingCart }] },
   { title: "Cuenta", links: [{ label: "Cuenta corriente", href: "/cuenta-corriente", icon: WalletCards }, { label: "Cobrá con INPAY", href: "/inpay", icon: CreditCard }] },
-  { title: "Admin", links: [{ label: "Parámetros", href: "/admin/parametros/general", icon: Settings }, { label: "Ventas especiales", href: "/admin/ventas-especiales", icon: SlidersHorizontal }, { label: "Correos no enviados", href: "", icon: Mail }] },
+  { title: "Admin", links: [{ label: "Parámetros", href: "/admin/parametros/general", icon: Settings }, { label: "Ventas especiales", href: "/admin/ventas-especiales", icon: SlidersHorizontal }, { label: "Contactos", href: "/admin/contactos", icon: ContactRound }, { label: "Correos no enviados", href: "", icon: Mail }] },
 ];
 
 export function AdminSidebar() {

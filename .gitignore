@@ -2,6 +2,8 @@ node_modules
 dist
 .local
 .env.local
+backend/.env
+.npm-cache
 .agents
 .DS_Store
 vite.config.ts.*

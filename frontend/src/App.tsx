@@ -5,6 +5,7 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
 import AdminHome from "@/pages/admin-home";
+import AdminContacts from "@/pages/admin-contacts";
 import AdminSpecialSales from "@/pages/admin-special-sales";
 import AdminParametersGeneral from "@/pages/admin-parameters-general";
 import AdminParametersBanners from "@/pages/admin-parameters-banners";
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/" component={Landing} />
       <Route path="/home" component={Home} />
       <Route path="/admin/ventas-especiales" component={AdminSpecialSales} />
+      <Route path="/admin/contactos" component={AdminContacts} />
       <Route path="/admin/parametros/general" component={AdminParametersGeneral} />
       <Route path="/admin/parametros/banners" component={AdminParametersBanners} />
       <Route path="/admin/parametros/solicitud-cliente" component={AdminParametersClientRequest} />

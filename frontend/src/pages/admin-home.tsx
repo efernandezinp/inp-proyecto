@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  ContactRound,
   CreditCard,
   Grid2X2,
   Mail,
@@ -60,6 +61,11 @@ const modules = [
     disabled: true,
     badge: "PROXIMAMENTE",
   },
+  {
+    title: "Contactos",
+    text: "Directorio de contactos de clientes.",
+    icon: ContactRound,
+  },
 ];
 
 export default function AdminHome() {
@@ -89,7 +95,7 @@ export default function AdminHome() {
               <h2 className="text-sm font-black uppercase tracking-[0.25em] text-slate-500">
                 Todos los modulos
               </h2>
-              <span className="text-xs font-semibold text-slate-400">8 modulos</span>
+              <span className="text-xs font-semibold text-slate-400">9 modulos</span>
             </div>
 
             <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -98,22 +104,22 @@ export default function AdminHome() {
                 return (
                   <article
                     key={item.title}
-                    className={`relative min-h-36 border bg-white p-6 shadow-sm ${
+                    className={`relative flex h-[150px] flex-col border bg-white p-4 shadow-sm ${
                       item.disabled ? "opacity-45" : ""
                     }`}
                   >
                     {item.badge && (
-                      <span className="absolute right-5 top-5 rounded bg-slate-100 px-3 py-1 text-[10px] font-black text-slate-400">
+                      <span className="absolute right-4 top-4 rounded bg-slate-100 px-3 py-1 text-[10px] font-black text-slate-400">
                         {item.badge}
                       </span>
                     )}
-                    <div className="flex h-10 w-10 items-center justify-center rounded bg-intercap-blue-dark text-white">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-intercap-blue-dark text-white">
+                      <Icon className="h-4 w-4" />
                     </div>
-                    <h3 className="mt-5 text-base font-black">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-500">{item.text}</p>
-                    {!item.disabled && ["Ventas especiales", "Catalogo", "Cobra con INPay", "Panel admin", "Parametros"].includes(item.title) && (
-                      <Link href={item.title === "Ventas especiales" ? "/admin/ventas-especiales" : item.title === "Catalogo" ? "/catalogo" : item.title === "Cobra con INPay" ? "/inpay" : item.title === "Parametros" ? "/admin/parametros/general" : "/admin"} className="mt-4 inline-block text-xs font-black uppercase text-teal-600">
+                    <h3 className="mt-2 text-sm font-black leading-5">{item.title}</h3>
+                    <p className="mt-1 text-xs leading-4 text-slate-500">{item.text}</p>
+                    {!item.disabled && ["Ventas especiales", "Catalogo", "Cobra con INPay", "Panel admin", "Parametros", "Contactos"].includes(item.title) && (
+                      <Link href={item.title === "Ventas especiales" ? "/admin/ventas-especiales" : item.title === "Catalogo" ? "/catalogo" : item.title === "Cobra con INPay" ? "/inpay" : item.title === "Parametros" ? "/admin/parametros/general" : item.title === "Contactos" ? "/admin/contactos" : "/admin"} className="mt-auto text-xs font-black uppercase leading-4 text-teal-600">
                         Abrir
                         <span className="ml-2">›</span>
                       </Link>

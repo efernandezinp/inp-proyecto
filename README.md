@@ -1,6 +1,6 @@
 ﻿# INP Filtros V9
 
-Aplicacion web de catalogo para Intercap/INP, construida con React, Vite y Tailwind CSS. Incluye vistas de inicio, catalogo de productos, detalle de producto y pantallas orientadas a perfiles de administracion y vendedor.
+Aplicación web de Intercap/INP con frontend React/Vite. Los contactos y segmentos se cargan desde CSV y se guardan en el navegador.
 
 ## Stack
 
@@ -31,9 +31,7 @@ npm.cmd install
 
 ## Desarrollo
 
-```bash
-npm run dev
-```
+1. Ejecutar `npm run dev` (o `npm.cmd run dev` en PowerShell).
 
 La app queda disponible en:
 
@@ -59,8 +57,9 @@ Reiniciar el servidor de desarrollo o volver a generar el build para aplicar el 
 
 ## Scripts
 
-- `npm run dev`: inicia Vite en modo desarrollo.
-- `npm run dev:client`: alias del servidor de desarrollo.
+- `npm run dev`: inicia el frontend.
+- `npm run dev:client`: inicia solo el frontend.
+- `npm run dev:backend`: inicia solo el backend.
 - `npm run check`: ejecuta el chequeo de TypeScript.
 - `npm run build`: genera el build de produccion en `dist/public`.
 - `npm run start`: sirve el build con `vite preview`.
@@ -77,7 +76,7 @@ Reiniciar el servidor de desarrollo o volver a generar el build para aplicar el 
 ## Estructura
 
 ```text
-client/
+frontend/
   index.html
   src/
     App.tsx
@@ -93,9 +92,20 @@ client/
     lib/
     pages/
 attached_assets/
+backend/
+  config.mjs
+  db.mjs
+  server.mjs
+  .env.example
 scripts/
 dist/
 ```
+
+## Contactos desde TXT
+
+En **Administrador -> Contactos**, usa **Importar TXT/CSV** o la pestaña **Importar** para seleccionar `clientes.txt`. La primera fila contiene los encabezados; el archivo separa las 24 columnas con tabulaciones. `nro_cuenta` es el identificador, `razon_social` el nombre, `nombre_fantasia` la empresa, `actividad` el grupo y `Activo` el estado. Se conservan las 24 columnas originales para filtros, segmentos y exportacion. Los valores `NULL` se interpretan como vacios. Tambien se aceptan archivos CSV separados por punto y coma o coma.
+
+La importacion reemplaza los contactos anteriores solo si el archivo es valido. Los contactos y segmentos se guardan en IndexedDB del navegador; se mantienen al recargar la pagina, pero no se comparten entre navegadores ni dispositivos. Para actualizarlos, importa un TXT nuevo. No hace falta configurar ni iniciar el backend para usar Contactos.
 
 ## Catalogo
 
