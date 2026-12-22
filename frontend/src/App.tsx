@@ -1,6 +1,7 @@
 import { MessageCircle } from "lucide-react";
 import { Router as WouterRouter, Switch, Route, useLocation } from "wouter";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/lib/theme";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Home from "@/pages/home";
@@ -83,12 +84,14 @@ function App() {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   return (
-    <TooltipProvider>
-      <WouterRouter base={base}>
-        <Router />
-        <WhatsAppFloatButton />
-      </WouterRouter>
-    </TooltipProvider>
+    <ThemeProvider>
+      <TooltipProvider>
+        <WouterRouter base={base}>
+          <Router />
+          <WhatsAppFloatButton />
+        </WouterRouter>
+      </TooltipProvider>
+    </ThemeProvider>
   );
 }
 

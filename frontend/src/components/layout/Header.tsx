@@ -8,6 +8,7 @@ import { Menu } from "lucide-react";
 import intercapLogo from "@assets/intercap-logo-blanco.png";
 import { useCarts } from "@/lib/cart";
 import { ClaimsModal } from "@/components/layout/ClaimsModal";
+import { ThemeToggle } from "@/lib/theme";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -72,10 +73,10 @@ export function Header({ mode }: HeaderProps) {
   };
 
   return (
-    <div className="flex flex-col w-full fixed top-0 z-50 shadow-lg">
+    <div className="site-header flex flex-col w-full fixed top-0 z-50 shadow-lg">
 
       {/* ── ROW 1 ── */}
-      <header className="bg-intercap-blue-dark h-14 border-b border-white/5">
+      <header className="site-header-top bg-intercap-blue-dark h-14 border-b border-white/5">
         <div className="mx-auto px-6 h-full flex w-full items-center gap-3 max-w-[1500px]">
 
           {/* Logo */}
@@ -191,6 +192,8 @@ export function Header({ mode }: HeaderProps) {
             </DropdownMenuContent>
           </DropdownMenu>}
 
+          <ThemeToggle />
+
           {/* Ayuda */}
           <Link
             href="/info/ayuda-rapida"
@@ -244,7 +247,7 @@ export function Header({ mode }: HeaderProps) {
                 <Menu className="w-5 h-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="bg-intercap-blue-dark text-white border-r border-white/10">
+            <SheetContent side="left" className="site-mobile-menu bg-intercap-blue-dark text-white border-r border-white/10">
               <nav className="flex flex-col gap-4 mt-8">
                 <Link href={homeHref} onClick={() => setMobileMenuOpen(false)} className="text-base font-bold">Home</Link>
                 {isAdmin && <Link href="/admin/ventas-especiales" onClick={() => setMobileMenuOpen(false)} className="text-base font-bold">Ventas especiales</Link>}
@@ -269,7 +272,7 @@ export function Header({ mode }: HeaderProps) {
       </header>
 
       {/* ── ROW 2: Main nav + cotización ── */}
-      <nav className="hidden lg:flex bg-[#0d1730] border-b border-white/5 h-10 items-center justify-center">
+      <nav className="site-header-nav hidden lg:flex bg-[#0d1730] border-b border-white/5 h-10 items-center justify-center">
         <div className="w-full max-w-[1500px] mx-auto px-6 flex items-center h-full">
         {/* Nav links — left */}
         <div className="flex items-center gap-1 flex-1">

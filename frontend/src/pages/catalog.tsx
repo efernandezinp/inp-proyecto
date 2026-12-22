@@ -31,11 +31,12 @@ export default function Catalog() {
   );
   const showOfferDetails = (filters.state || []).includes('isHot');
 
-  const [itemsPerPage, setItemsPerPage] = useState<number>(40);
+  const [itemsPerPage, setItemsPerPage] = useState<number>(20);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const [showPrecioCompra, setShowPrecioCompra] = useState(false);
-  const [showPrecioPublico, setShowPrecioPublico] = useState(false);
+  const [showPrecioCompra, setShowPrecioCompra] = useState(true);
+  const [showPrecioPublico, setShowPrecioPublico] = useState(true);
+  const [showStockOnly, setShowStockOnly] = useState(false);
   const [markup, setMarkup] = useState('');
   const [currency, setCurrency] = useState('ARS');
   const [spreadsheetQuantities, setSpreadsheetQuantities] = useState<Record<number, string>>({});
@@ -58,7 +59,7 @@ export default function Catalog() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [filters, sortBy, productSearch, showOnlyCartProducts]);
+  }, [filters, sortBy, productSearch, showOnlyCartProducts, showStockOnly]);
 
   useEffect(() => {
     const spreadsheetScroll = spreadsheetScrollRef.current;
@@ -99,6 +100,7 @@ export default function Catalog() {
       .filter(Boolean);
 
     return PRODUCTS.filter(product => {
+      if (showStockOnly && !Object.values(product.stock).some((qty) => typeof qty === "number" && isStockAvailable(qty))) return false;
       if (showOnlyCartProducts && !cartItems.some((item) => item.code === product.code)) {
         return false;
       }
@@ -193,7 +195,7 @@ export default function Catalog() {
       if (sortBy === 'novedades') return (a.isNew ? -1 : 1);
       return 0;
     });
-  }, [filters, sortBy, productSearch, showOnlyCartProducts, cartItems]);
+  }, [filters, sortBy, productSearch, showOnlyCartProducts, showStockOnly, cartItems]);
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
   const hasProducts = filteredProducts.length > 0;
@@ -384,87 +386,42 @@ export default function Catalog() {
   };
 
   return (
-    <div className="min-h-screen bg-intercap-bg flex flex-col font-sans pt-24">
+    <div className="catalog-page min-h-screen bg-[#f3f3f3] flex flex-col font-sans pt-24">
       <Header />
       
-      <div className="bg-intercap-blue-dark border-t border-white/5 py-3 sticky top-16 z-30 mb-5">
-        <div className="container mx-auto px-4 flex flex-wrap items-center gap-3">
-          <span className="text-white font-black text-xs tracking-tighter mr-2 uppercase">BUSCADOR POR MOTO</span>
-          <Select value={motoSearch.fabricante} onValueChange={(v) => setMotoSearch({...motoSearch, fabricante: v})}>
-            <SelectTrigger className="w-[140px] h-9 bg-white/5 text-white border-white/10 text-[10px] uppercase font-black tracking-tighter">
-              <SelectValue placeholder="FABRICANTE" />
-            </SelectTrigger>
-            <SelectContent className="bg-intercap-blue-dark border-white/10 text-white">
-              <SelectItem value="honda">Honda</SelectItem>
-              <SelectItem value="yamaha">Yamaha</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={motoSearch.modelo} onValueChange={(v) => setMotoSearch({...motoSearch, modelo: v})}>
-            <SelectTrigger className="w-[120px] h-9 bg-white/5 text-white border-white/10 text-[10px] uppercase font-black tracking-tighter">
-              <SelectValue placeholder="MODELO" />
-            </SelectTrigger>
-            <SelectContent className="bg-intercap-blue-dark border-white/10 text-white"><SelectItem value="cbr">CBR</SelectItem></SelectContent>
-          </Select>
-          <Select value={motoSearch.cilindrada} onValueChange={(v) => setMotoSearch({...motoSearch, cilindrada: v})}>
-            <SelectTrigger className="w-[120px] h-9 bg-white/5 text-white border-white/10 text-[10px] uppercase font-black tracking-tighter">
-              <SelectValue placeholder="CILINDRADA" />
-            </SelectTrigger>
-            <SelectContent className="bg-intercap-blue-dark border-white/10 text-white"><SelectItem value="125">125cc</SelectItem></SelectContent>
-          </Select>
-          <Select value={motoSearch.version} onValueChange={(v) => setMotoSearch({...motoSearch, version: v})}>
-            <SelectTrigger className="w-[110px] h-9 bg-white/5 text-white border-white/10 text-[10px] uppercase font-black tracking-tighter">
-              <SelectValue placeholder="VERSION" />
-            </SelectTrigger>
-            <SelectContent className="bg-intercap-blue-dark border-white/10 text-white"><SelectItem value="std">Standard</SelectItem></SelectContent>
-          </Select>
-          <Select value={motoSearch.anio} onValueChange={(v) => setMotoSearch({...motoSearch, anio: v})}>
-            <SelectTrigger className="w-[90px] h-9 bg-white/5 text-white border-white/10 text-[10px] uppercase font-black tracking-tighter">
-              <SelectValue placeholder="AÑO" />
-            </SelectTrigger>
-            <SelectContent className="bg-intercap-blue-dark border-white/10 text-white"><SelectItem value="2024">2024</SelectItem></SelectContent>
-          </Select>
-          <Button className="bg-intercap-blue-main hover:bg-intercap-blue-main/90 text-white font-black h-9 px-8 text-[11px] tracking-tighter">
-            BUSCAR
-          </Button>
-          <button className="text-gray-500 hover:text-white text-[10px] font-bold uppercase ml-auto tracking-tighter" onClick={() => setMotoSearch({fabricante: '', modelo: '', cilindrada: '', version: '', anio: ''})}>
-            Borrar todo
-          </button>
-        </div>
-      </div>
-
       <div className="flex flex-1 w-full relative min-h-[calc(100vh-64px)]">
-        <aside className="w-[260px] shrink-0 sticky top-16 h-[calc(100vh-64px)] overflow-auto hidden lg:block custom-scrollbar bg-intercap-blue-dark">
+        <aside className="catalog-filter-menu hidden w-[240px] shrink-0 self-start overflow-auto bg-[#062448] lg:sticky lg:top-24 lg:block lg:h-[calc(100vh-96px)] custom-scrollbar">
           <FilterSidebar selectedFilters={filters} onFilterChange={setFilters} />
         </aside>
 
-        <main className="flex-1 min-w-0 bg-intercap-bg">
-          <div className="bg-intercap-blue-dark p-2 sticky top-16 z-20 mb-[15px] border-b border-white/5">
-            <div className="container mx-auto px-4">
-              <div className="flex flex-wrap gap-4 items-center justify-between">
+        <main className="min-w-0 flex-1 bg-[#f3f3f3]">
+          <div className="catalog-toolbar-menu border-b border-[#dfe4ea] bg-white px-4 py-3">
+            <div className="w-full">
+              <div className="flex flex-wrap gap-3 items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1">
-                    <button onClick={() => setViewMode('grid')} className={`p-1.5 rounded ${viewMode === 'grid' ? 'bg-intercap-blue-main text-white' : 'text-gray-500 hover:text-white'}`}>
+                    <button aria-label="Vista en grilla" onClick={() => setViewMode('grid')} className={`p-1.5 rounded ${viewMode === 'grid' ? 'bg-[#062448] text-white' : 'text-gray-500 hover:text-[#062448]'}`}>
                       <LayoutGrid className="w-4 h-4" />
                     </button>
-                    <button onClick={() => setViewMode('list')} className={`p-1.5 rounded ${viewMode === 'list' ? 'bg-intercap-blue-main text-white' : 'text-gray-500 hover:text-white'}`}>
+                    <button aria-label="Vista en lista" onClick={() => setViewMode('list')} className={`p-1.5 rounded ${viewMode === 'list' ? 'bg-[#062448] text-white' : 'text-gray-500 hover:text-[#062448]'}`}>
                       <List className="w-4 h-4" />
                     </button>
-                    <button onClick={() => setViewMode('spreadsheet')} className={`p-1.5 rounded ${viewMode === 'spreadsheet' ? 'bg-intercap-blue-main text-white' : 'text-gray-500 hover:text-white'}`} title="Vista lista tipo Excel">
+                    <button aria-label="Vista planilla" onClick={() => setViewMode('spreadsheet')} className={`p-1.5 rounded ${viewMode === 'spreadsheet' ? 'bg-[#062448] text-white' : 'text-gray-500 hover:text-[#062448]'}`} title="Vista lista tipo Excel">
                       <Table2 className="w-4 h-4" />
                     </button>
                   </div>
                   <Select value={itemsPerPage.toString()} onValueChange={(v) => { setItemsPerPage(Number(v)); setCurrentPage(1); }}>
-                    <SelectTrigger className="w-[60px] h-8 bg-white/5 border-none text-white text-[10px] font-black"><SelectValue /></SelectTrigger>
-                    <SelectContent className="bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
-                      <SelectItem value="40">40</SelectItem><SelectItem value="80">80</SelectItem><SelectItem value="120">120</SelectItem>
+                    <SelectTrigger aria-label="Productos por página" className="w-[62px] h-9 border border-slate-200 bg-white text-[#14243d] text-xs"><SelectValue /></SelectTrigger>
+                    <SelectContent className="theme-menu-popup bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
+                      <SelectItem value="20">20</SelectItem><SelectItem value="40">40</SelectItem><SelectItem value="80">80</SelectItem><SelectItem value="120">120</SelectItem>
                     </SelectContent>
                   </Select>
-                  <div className="flex items-center gap-2 text-[10px] font-black text-gray-500 ml-2 uppercase">
-                    <span>Ordenar por</span>
+                  <div className="flex items-center gap-2 text-xs text-[#14243d]">
+                    <span className="sr-only">Ordenar por</span>
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="w-[120px] h-8 bg-white/5 border-none text-white text-[10px] font-black"><SelectValue /></SelectTrigger>
-                      <SelectContent className="bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
-                        <SelectItem value="relevante">Relevante</SelectItem>
+                      <SelectTrigger aria-label="Ordenar productos" className="w-[150px] h-9 border border-slate-200 bg-white text-[#14243d] text-xs shadow-sm"><SelectValue /></SelectTrigger>
+                      <SelectContent className="theme-menu-popup bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
+                        <SelectItem value="relevante">Relevancia</SelectItem>
                         <SelectItem value="mas-vendidos">Más vendidos</SelectItem>
                         <SelectItem value="menor-precio">Menor precio</SelectItem>
                         <SelectItem value="mayor-precio">Mayor Precio</SelectItem>
@@ -474,48 +431,98 @@ export default function Catalog() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4">
-                  <div className="flex items-center gap-4 border-l border-white/10 pl-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <label className="flex cursor-pointer items-center gap-1.5 text-xs text-[#14243d]">
+                      <Checkbox checked={showStockOnly} onCheckedChange={(checked) => setShowStockOnly(!!checked)} className="border-slate-400 data-[state=checked]:bg-intercap-blue-main" />
+                      Stock
+                    </label>
                     <label className="flex items-center gap-2 cursor-pointer group">
                       <Checkbox
                         checked={showPrecioCompra}
                         onCheckedChange={(checked) => setShowPrecioCompra(!!checked)}
-                        className="border-gray-600 data-[state=checked]:bg-intercap-blue-main"
+                        className="border-slate-400 data-[state=checked]:bg-intercap-blue-main"
                       />
-                      <span className="text-[10px] font-black text-white group-hover:text-intercap-blue-main uppercase tracking-tighter">Precio Compra</span>
+                      <span className="whitespace-nowrap text-xs text-[#14243d]">Precio Compra</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer group">
                       <Checkbox
                         checked={showPrecioPublico}
                         onCheckedChange={(checked) => setShowPrecioPublico(!!checked)}
-                        className="border-gray-600 data-[state=checked]:bg-intercap-blue-main"
+                        className="border-slate-400 data-[state=checked]:bg-intercap-blue-main"
                       />
-                      <span className="text-[10px] font-black text-white group-hover:text-intercap-blue-main uppercase tracking-tighter">Precio al Público</span>
+                      <span className="whitespace-nowrap text-xs text-[#14243d]">Precio Público</span>
                     </label>
                     <div className="relative">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] font-black text-gray-500 uppercase">% markup</span>
-                      <Input type="text" value={markup} onChange={(e) => setMarkup(e.target.value)} className="w-[100px] h-8 bg-white/5 border-none text-white text-right pr-2 text-[10px] font-black" />
+                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-500">▦</span>
+                      <Input aria-label="Porcentaje de recargo" type="text" value={markup} onChange={(e) => setMarkup(e.target.value)} className="h-9 w-[68px] border-none bg-slate-100 pr-5 text-right text-xs text-[#14243d]" placeholder="20" />
+                      <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs font-bold text-[#14243d]">%</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 border-l border-white/10 pl-4">
-                    <span className="text-[10px] font-black text-gray-500 uppercase">Moneda</span>
+                  <div className="flex items-center gap-2">
+                    <span className="sr-only">Moneda</span>
                     <Select value={currency} onValueChange={setCurrency}>
-                      <SelectTrigger className="w-[100px] h-8 bg-white/5 border-none text-white text-[10px] font-black"><SelectValue /></SelectTrigger>
-                      <SelectContent className="bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
+                      <SelectTrigger aria-label="Moneda" className="h-9 w-[100px] border-none bg-slate-100 text-xs font-bold text-[#14243d]"><SelectValue /></SelectTrigger>
+                      <SelectContent className="theme-menu-popup bg-intercap-blue-dark border-white/10 text-white font-black text-[10px]">
                         <SelectItem value="ARS">ARS (1.00)</SelectItem><SelectItem value="USD">USD (1460.00)</SelectItem>
                       </SelectContent>
                     </Select>
-                    <Button variant="ghost" className="text-intercap-blue-main hover:bg-transparent h-8 px-2" onClick={handleDownload}><Download className="w-4 h-4" /></Button>
+                    <Button variant="ghost" className="h-9 gap-2 bg-slate-100 px-3 text-xs text-[#14243d] hover:bg-slate-200" onClick={handleDownload}><Download className="w-4 h-4" />Descargar precios</Button>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="px-4 pb-10">
-            <div className="bg-white rounded-[4px] p-2 mb-4 mt-4 border border-gray-200 flex items-center justify-between shadow-sm">
-              <div className="text-[10px] font-black text-intercap-blue-dark uppercase tracking-tighter">Mostrando {firstVisibleProduct} - {lastVisibleProduct} de {filteredProducts.length} productos</div>
-              <div className="flex items-center gap-1">
+          <div className="px-4 pb-10 lg:px-6">
+            <div className="mb-4 mt-5 flex flex-wrap items-start justify-between gap-3">
+            <div className="catalog-moto-menu min-w-0 flex-1 rounded-lg border border-slate-200 bg-white p-2 shadow-sm">
+              <div className="flex w-full flex-wrap items-center gap-2">
+                <span className="mr-3 whitespace-nowrap text-xs font-black text-[#14243d] uppercase">BUSCADOR POR MOTO</span>
+                <Select value={motoSearch.fabricante} onValueChange={(v) => setMotoSearch({...motoSearch, fabricante: v})}>
+                  <SelectTrigger className="w-[140px] h-9 bg-slate-50 text-[#14243d] border-slate-200 text-xs font-medium">
+                    <SelectValue placeholder="FABRICANTE" />
+                  </SelectTrigger>
+                  <SelectContent className="theme-menu-popup bg-white border-slate-200 text-[#14243d]">
+                    <SelectItem value="honda">Honda</SelectItem>
+                    <SelectItem value="yamaha">Yamaha</SelectItem>
+                  </SelectContent>
+                </Select>
+                <Select value={motoSearch.modelo} onValueChange={(v) => setMotoSearch({...motoSearch, modelo: v})}>
+                  <SelectTrigger className="w-[120px] h-9 bg-slate-50 text-[#14243d] border-slate-200 text-xs font-medium">
+                    <SelectValue placeholder="MODELO" />
+                  </SelectTrigger>
+                  <SelectContent className="theme-menu-popup bg-white border-slate-200 text-[#14243d]"><SelectItem value="cbr">CBR</SelectItem></SelectContent>
+                </Select>
+                <Select value={motoSearch.cilindrada} onValueChange={(v) => setMotoSearch({...motoSearch, cilindrada: v})}>
+                  <SelectTrigger className="w-[120px] h-9 bg-slate-50 text-[#14243d] border-slate-200 text-xs font-medium">
+                    <SelectValue placeholder="CILINDRADA" />
+                  </SelectTrigger>
+                  <SelectContent className="theme-menu-popup bg-white border-slate-200 text-[#14243d]"><SelectItem value="125">125cc</SelectItem></SelectContent>
+                </Select>
+                <Select value={motoSearch.version} onValueChange={(v) => setMotoSearch({...motoSearch, version: v})}>
+                  <SelectTrigger className="w-[110px] h-9 bg-slate-50 text-[#14243d] border-slate-200 text-xs font-medium">
+                    <SelectValue placeholder="VERSION" />
+                  </SelectTrigger>
+                  <SelectContent className="theme-menu-popup bg-white border-slate-200 text-[#14243d]"><SelectItem value="std">Standard</SelectItem></SelectContent>
+                </Select>
+                <Select value={motoSearch.anio} onValueChange={(v) => setMotoSearch({...motoSearch, anio: v})}>
+                  <SelectTrigger className="w-[90px] h-9 bg-slate-50 text-[#14243d] border-slate-200 text-xs font-medium">
+                    <SelectValue placeholder="AÑO" />
+                  </SelectTrigger>
+                  <SelectContent className="theme-menu-popup bg-white border-slate-200 text-[#14243d]"><SelectItem value="2024">2024</SelectItem></SelectContent>
+                </Select>
+                <Button className="catalog-moto-search-button ml-auto h-9 bg-[#0e918f] px-6 text-xs font-black text-white hover:bg-[#0b7776]">
+                  <Search className="mr-2 h-4 w-4" /> BUSCAR
+                </Button>
+                <button className="whitespace-nowrap px-2 text-xs text-[#405674] hover:text-[#14243d]" onClick={() => setMotoSearch({fabricante: '', modelo: '', cilindrada: '', version: '', anio: ''})}>
+                  <Trash2 className="mr-1 inline h-3 w-3" /> Borrar todo
+                </button>
+              </div>
+            </div>
+              <div className="flex flex-col items-end gap-2">
+              <div className="order-2 text-sm text-[#405674]">Mostrando {firstVisibleProduct} - {lastVisibleProduct} de {filteredProducts.length} productos</div>
+              <div className="order-1 flex items-center gap-1 rounded-lg border border-gray-200 bg-white p-1 shadow-sm">
                 <Button size="sm" variant="ghost" className="w-7 h-7 p-0" onClick={() => setCurrentPage(1)} disabled={currentPage === 1 || !hasProducts}>&lt;&lt;</Button>
                 <Button size="sm" variant="ghost" className="w-7 h-7 p-0" onClick={() => setCurrentPage(p => Math.max(1, p - 1))} disabled={currentPage === 1 || !hasProducts}>&lt;</Button>
                 <div className="flex items-center gap-1 mx-2">
@@ -531,6 +538,7 @@ export default function Catalog() {
                 </div>
                 <Button size="sm" variant="ghost" className="w-7 h-7 p-0" onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages || !hasProducts}>&gt;</Button>
                 <Button size="sm" variant="ghost" className="w-7 h-7 p-0" onClick={() => setCurrentPage(totalPages)} disabled={currentPage === totalPages || !hasProducts}>&gt;&gt;</Button>
+              </div>
               </div>
             </div>
             {Object.keys(filters).some(k => filters[k]?.length > 0) && (
@@ -760,7 +768,7 @@ export default function Catalog() {
                 </div>
               </div>
             ) : (
-              <div className={`grid gap-4 ${viewMode === 'grid' ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5' : 'grid-cols-1'}`}>
+              <div className={`grid gap-5 ${viewMode === 'grid' ? 'catalog-product-grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4' : 'grid-cols-1'}`}>
                 {paginatedProducts.map((product) => <ProductCard key={product.id} product={product} viewMode={viewMode} showOfferDetails={showOfferDetails} />)}
               </div>
             )}

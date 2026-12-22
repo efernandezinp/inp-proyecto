@@ -236,12 +236,17 @@ export function ProductCard({ product, viewMode = 'grid', showOfferDetails = fal
 
         <StockBars />
 
-        {showOfferDetails && discount > 0 && (
-          <div className={styles.bonusRow}>
+        <div className={styles.cardControls}>
+          <label className={styles.controlRow}>
+            <span>CANTIDAD:</span>
+            <input className={styles.controlInput} type="number" min="1" value={quantity} aria-label={`Cantidad de ${title}`}
+              onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))} />
+          </label>
+          <div className={styles.controlRow}>
             <span>BONIFICACIÓN %:</span>
-            <span className={styles.bonusValue}>0</span>
+            <span className={styles.controlInput}>0</span>
           </div>
-        )}
+        </div>
 
         {addedQuantity === 0 ? (
           <div className={styles.addSectionGrid}>
@@ -249,10 +254,6 @@ export function ProductCard({ product, viewMode = 'grid', showOfferDetails = fal
               <ShoppingCart size={17} />
               AGREGAR
             </button>
-            <div className={styles.quantitySelectorGrid}>
-              <input type="number" min="1" value={quantity} aria-label={`Cantidad de ${title}`}
-                onChange={(event) => setQuantity(Math.max(1, Number(event.target.value) || 1))} />
-            </div>
           </div>
         ) : (
           <div className={styles.removeSectionGrid}>

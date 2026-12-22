@@ -16,6 +16,7 @@ import {
   Youtube,
 } from "lucide-react";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeToggle } from "@/lib/theme";
 import {
   Dialog,
   DialogContent,
@@ -202,8 +203,8 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-white text-intercap-blue-dark">
-      <header className="sticky top-0 z-50 bg-intercap-blue-dark text-white shadow-md">
-        <div className="mx-auto grid h-14 w-full max-w-[1500px] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6">
+      <header className="landing-header sticky top-0 z-50 bg-intercap-blue-dark text-white shadow-md">
+        <div className="landing-header-top mx-auto grid h-14 w-full max-w-[1500px] grid-cols-[auto_1fr_auto] items-center gap-4 px-4 sm:px-6">
           <Link href="/" className="flex shrink-0 items-center justify-self-start">
             <img src={intercapLogo} alt="Intercap" className="h-7 w-auto" />
           </Link>
@@ -218,6 +219,7 @@ export default function Landing() {
           </div>
 
           <div className="flex items-center gap-3 justify-self-end">
+            <ThemeToggle />
             <Dialog>
               <DialogTrigger asChild>
                 <button
@@ -292,7 +294,7 @@ export default function Landing() {
           </div>
         </div>
 
-        <nav className="h-10 border-t border-white/10 bg-[#0d1730]">
+        <nav className="landing-header-nav h-10 border-t border-white/10 bg-[#0d1730]">
           <div className="mx-auto flex h-full w-full max-w-[1500px] items-center justify-start gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
             {navLinks.map((item) =>
               item.href.startsWith("#") ? (
@@ -422,29 +424,31 @@ export default function Landing() {
         <section id="quiero-ser-cliente" className="scroll-mt-28 mx-auto grid max-w-[1500px] gap-6 px-5 py-16 md:grid-cols-[0.95fr_1.05fr]">
           <div className="flex min-h-[420px] flex-col justify-center rounded-lg bg-[#39328b] px-10 py-12 text-white md:px-12">
             <p className="text-sm font-black uppercase leading-5">
-              Duenos de negocios de motopartes:
+              Si tenes un negocio de motopartes o accesorios
             </p>
-            <h2 className="mt-3 text-3xl font-black uppercase leading-tight">
-              Potencien su rentabilidad
+            <h2 className="mt-3 text-3xl font-black leading-tight">
+              Gestioná, comprá
+              <br />
+              y hacé crecer tu negocio
+              <br />
+              desde un solo lugar.
             </h2>
             <p className="mt-6 max-w-xl text-lg font-medium leading-6 text-white/95">
-              Registrate hoy y desbloquea nuestra lista de precios mayorista.
-              <br />
-              Todo lo que tu negocio necesita en un solo lugar: desde transmision
-              y frenos hasta accesorios de alta rotacion.
+              Registrate hoy y accedé a nuestra lista de precios mayorista. Todo lo que
+              tu negocio necesita en un solo lugar.
             </p>
             <p className="mt-7 max-w-lg text-base font-medium leading-7 text-white/95">
-              - Stock permanente y envios a todo el pais.
+              – Stock permanente y envíos a todo el país.
               <br />
-              - Distribuidor Mayorista Integral.
+              – Distribuidor Mayorista Integral.
               <br />
-              - Expertos en el rubro abasteciendo al pais desde 1991.
+              – Más de 35 años abasteciendo al rubro.
             </p>
             <Link
               href="/home"
               className="mt-12 inline-flex w-fit rounded-full bg-blue-600 px-8 py-4 text-lg font-medium text-white transition hover:bg-blue-500"
             >
-              Quiero ser cliente
+              Quiero ser Cliente
             </Link>
           </div>
 

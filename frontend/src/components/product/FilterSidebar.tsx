@@ -161,7 +161,7 @@ export function FilterSidebar({ selectedFilters, onFilterChange }: FilterSidebar
     : undefined;
 
   return (
-    <div className="flex flex-col gap-0 select-none bg-intercap-blue-dark min-h-full">
+    <div className="catalog-filter-panel flex flex-col gap-0 select-none bg-intercap-blue-dark min-h-full">
       <div className="flex justify-between items-center bg-intercap-blue-dark p-4 border-b border-white/5">
         <h2 className="font-black text-white text-xs uppercase tracking-tighter">Filtros</h2>
         <button 

@@ -92,6 +92,147 @@
   }
 }
 
+/* Catalog layout and controls */
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-menu,
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel,
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel h3 > button {
+  background-color: #062448;
+}
+
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel [role="region"] > div {
+  background-color: #062448;
+}
+
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel [role="region"] label,
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel h3 > button {
+  color: #f5f8ff;
+}
+
+html:not([data-menu-theme="light"]) .catalog-page .catalog-filter-panel input {
+  background-color: #083260;
+  color: #f5f8ff;
+}
+
+.catalog-page .catalog-toolbar-menu .theme-menu-popup {
+  background-color: #fff;
+  color: #14243d;
+}
+
+@media (min-width: 1500px) {
+  .catalog-page .catalog-product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* The light option changes navigation surfaces; the default keeps the existing dark menus. */
+html[data-menu-theme="light"] .site-header-top,
+html[data-menu-theme="light"] .landing-header {
+  background-color: #111c39;
+}
+
+html[data-menu-theme="light"] .site-header-nav,
+html[data-menu-theme="light"] .landing-header-nav,
+html[data-menu-theme="light"] .site-mobile-menu {
+  background-color: #f2f5fa;
+  border-color: #dce3ec;
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .site-header-nav a,
+html[data-menu-theme="light"] .site-header-nav button,
+html[data-menu-theme="light"] .site-header-nav span,
+html[data-menu-theme="light"] .landing-header-nav a,
+html[data-menu-theme="light"] .site-mobile-menu a,
+html[data-menu-theme="light"] .site-mobile-menu button {
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .site-header-nav a:hover,
+html[data-menu-theme="light"] .site-header-nav button:hover,
+html[data-menu-theme="light"] .landing-header-nav a:hover,
+html[data-menu-theme="light"] .site-mobile-menu a:hover {
+  color: #111c39;
+  background-color: #e4e9f3;
+}
+
+html[data-menu-theme="light"] .site-header-nav button {
+  border-color: #cbd5e1;
+}
+
+html[data-menu-theme="light"] .catalog-moto-menu,
+html[data-menu-theme="light"] .catalog-filter-menu,
+html[data-menu-theme="light"] .catalog-filter-panel,
+html[data-menu-theme="light"] .catalog-filter-panel > div:first-child,
+html[data-menu-theme="light"] .catalog-filter-panel h3 > button,
+html[data-menu-theme="light"] .catalog-toolbar-menu,
+html[data-menu-theme="light"] .contact-filter-menu,
+html[data-menu-theme="light"] .contact-filter-menu h3 > button,
+html[data-menu-theme="light"] .admin-side-menu,
+html[data-menu-theme="light"] .seller-side-menu {
+  background-color: #f2f5fa;
+  border-color: #dce3ec;
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .catalog-moto-menu > div > span,
+html[data-menu-theme="light"] .catalog-moto-menu > div > button:not(.bg-intercap-blue-main),
+html[data-menu-theme="light"] .catalog-moto-menu button[role="combobox"],
+html[data-menu-theme="light"] .catalog-toolbar-menu label span,
+html[data-menu-theme="light"] .catalog-toolbar-menu span[class*="text-white"],
+html[data-menu-theme="light"] .catalog-toolbar-menu div[class*="text-gray-500"],
+html[data-menu-theme="light"] .catalog-toolbar-menu button[role="combobox"],
+html[data-menu-theme="light"] .catalog-filter-panel h2,
+html[data-menu-theme="light"] .catalog-filter-panel h3 > button,
+html[data-menu-theme="light"] .catalog-filter-panel label,
+html[data-menu-theme="light"] .contact-filter-menu h2,
+html[data-menu-theme="light"] .contact-filter-menu h3 > button,
+html[data-menu-theme="light"] .contact-filter-menu label,
+html[data-menu-theme="light"] .admin-side-menu h2,
+html[data-menu-theme="light"] .admin-side-menu a:not([aria-current="page"]),
+html[data-menu-theme="light"] .seller-side-menu h2,
+html[data-menu-theme="light"] .seller-side-menu button:not(.bg-teal-500) {
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .catalog-moto-menu button[role="combobox"],
+html[data-menu-theme="light"] .catalog-toolbar-menu button[role="combobox"],
+html[data-menu-theme="light"] .catalog-toolbar-menu input,
+html[data-menu-theme="light"] .catalog-filter-panel input,
+html[data-menu-theme="light"] .contact-filter-menu input,
+html[data-menu-theme="light"] .theme-menu-popup {
+  background-color: #fff;
+  border-color: #cbd5e1;
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .catalog-filter-panel input::placeholder,
+html[data-menu-theme="light"] .contact-filter-menu input::placeholder {
+  color: #64748b;
+}
+
+html[data-menu-theme="light"] .catalog-filter-panel [role="region"] > div,
+html[data-menu-theme="light"] .contact-filter-menu [role="region"] > div {
+  background-color: #e9eef5;
+}
+
+html[data-menu-theme="light"] .admin-side-menu a[aria-current="page"],
+html[data-menu-theme="light"] .admin-side-menu a.bg-teal-600,
+html[data-menu-theme="light"] .admin-side-menu h2 span,
+html[data-menu-theme="light"] .seller-side-menu .bg-teal-500 {
+  color: #fff;
+}
+
+html[data-menu-theme="light"] .catalog-page .catalog-moto-menu {
+  background-color: #fff;
+  border-color: #dce3ec;
+  color: #14243d;
+}
+
+html[data-menu-theme="light"] .catalog-page .catalog-moto-search-button {
+  background-color: #0e918f;
+  color: #fff;
+}
+
 @keyframes active-order-step-float {
   0%, 100% {
     transform: translateY(0) scale(1);

@@ -93,7 +93,7 @@ export default function SellerHome() {
 
       <main className="bg-[#f0f0f0]">
         <div className="flex w-full">
-          <aside className="hidden w-56 shrink-0 bg-intercap-blue-dark text-white lg:block">
+          <aside className="seller-side-menu hidden w-56 shrink-0 bg-intercap-blue-dark text-white lg:block">
             <div className="border-b border-white/10 px-5 py-6 text-xl font-black italic">
               PANEL
             </div>

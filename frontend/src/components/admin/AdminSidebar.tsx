@@ -9,7 +9,7 @@ const groups = [
 
 export function AdminSidebar() {
   const [location] = useLocation();
-  return <aside className="hidden w-60 shrink-0 bg-[#001f3f] text-white lg:block">
+  return <aside className="admin-side-menu hidden w-60 shrink-0 bg-[#001f3f] text-white lg:block">
     <div className="border-b border-white/10 px-4 py-5 text-lg font-black italic">PANEL</div>
     <nav className="p-3" aria-label="Panel administrativo">
       <Link href="/admin" className={`mb-4 flex h-10 items-center gap-3 rounded-lg px-3 text-[11px] font-black uppercase ${location === "/admin" ? "bg-teal-600" : "hover:bg-white/10"}`}><Grid2X2 className="h-4 w-4" /> Todos los módulos</Link>

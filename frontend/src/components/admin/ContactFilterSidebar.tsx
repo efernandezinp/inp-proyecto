@@ -33,7 +33,7 @@ export function ContactFilterSidebar({ activities, statuses, sellers, provinces,
   const shownProvinces = provinces.filter((province) => province.toLocaleLowerCase().includes(provinceSearch.trim().toLocaleLowerCase()));
   const shownSites = sites.filter((site) => site.toLocaleLowerCase().includes(siteSearch.trim().toLocaleLowerCase()));
 
-  return <aside className="w-full shrink-0 overflow-hidden rounded-lg bg-intercap-blue-dark shadow-sm lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[260px] lg:overflow-y-auto" aria-label="Filtros de contactos">
+  return <aside className="contact-filter-menu w-full shrink-0 overflow-hidden rounded-lg bg-intercap-blue-dark shadow-sm lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:w-[260px] lg:overflow-y-auto" aria-label="Filtros de contactos">
     <div className="flex items-center justify-between border-b border-white/5 p-4">
       <h2 className="text-xs font-black uppercase tracking-tighter text-white">Filtros</h2>
       <button className="text-[9px] font-black uppercase tracking-tighter text-intercap-blue-main hover:underline" onClick={onClear}>Limpiar</button>
